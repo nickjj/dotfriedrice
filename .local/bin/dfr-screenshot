@@ -8,9 +8,14 @@ set -o nounset
 
 MODE="${1:-region}"
 
+# Exit early if the region is cancelled (useful for measuring your screen).
+if [ "${MODE}" == "region" ]; then
+  geometry="$(slurp -d)" || exit
+fi
+
 case "${MODE}" in
 region)
-  grim -g "$(slurp -d)" -
+  grim -g "${geometry}" -
   ;;
 window)
   niri msg action screenshot-window
