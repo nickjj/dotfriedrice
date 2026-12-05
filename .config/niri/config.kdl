@@ -155,8 +155,8 @@ binds {
     Mod+O repeat=false hotkey-overlay-title="Toggle overview (4-finger swipe)" { toggle-overview; }
 
     // System.
-    Mod+Alt+L        hotkey-overlay-title="Lock screen" { spawn "swaylock"; }
-    Mod+Shift+Alt+L  hotkey-overlay-title="Power off monitors" { power-off-monitors; }
+    Mod+Ctrl+Escape  hotkey-overlay-title="Lock screen" { spawn "swaylock"; }
+    Mod+Shift+Escape hotkey-overlay-title="Power off monitors" { power-off-monitors; }
     Mod+Ctrl+Shift+Q hotkey-overlay-title="Exit niri session" { quit; }
 
     // Capture.
