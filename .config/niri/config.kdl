@@ -170,7 +170,8 @@ binds {
 
     Mod+E hotkey-overlay-title="Cast focused window" { spawn-sh "niri msg action set-dynamic-cast-window --id $(niri msg --json focused-window | jq .id)"; }
 
-    Mod+M repeat=false hotkey-overlay-title="Mirror focused output" { spawn "output-mirror"; }
+    Mod+M      repeat=false hotkey-overlay-title="Mirror focused output" { spawn "output-mirror"; }
+    Mod+Ctrl+M repeat=false hotkey-overlay-title="Kill mirrored output" { spawn-sh "killall wl-mirror || true"; }
 
     // Notifications.
     Mod+N            hotkey-overlay-title="Show last notification" { spawn "makoctl" "restore"; }
@@ -226,7 +227,7 @@ binds {
     Mod+Ctrl+Shift+Equal hotkey-overlay-title="Increase focused monitor scale" { spawn "output-scale" "+"; }
     Mod+Ctrl+Shift+Minus hotkey-overlay-title="Decrease focused monitor scale" { spawn "output-scale" "-"; }
     Mod+Ctrl+Shift+0     hotkey-overlay-title="Reset focused monitor scale" { spawn "output-scale" "1.0"; }
-    Mod+Ctrl+M           hotkey-overlay-title="Toggle output mouse hard lock" { spawn "output-toggle-mouse-lock"; }
+    Mod+Shift+M          hotkey-overlay-title="Toggle output mouse hard lock" { spawn "output-toggle-mouse-lock"; }
     Mod+Ctrl+Shift+M     hotkey-overlay-title="Toggle output mouse soft lock" { spawn "output-toggle-mouse-lock" "--soft"; }
 
     // Window and column behavior.
