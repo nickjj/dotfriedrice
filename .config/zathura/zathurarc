@@ -7,6 +7,10 @@ map 0 zoom default
 # Copy text to the system clipboard.
 set selection-clipboard "clipboard"
 
+# Avoid needing to type y to open links. Since links require double clicking
+# that's already a way to avoid accidental or unexpected single click opens.
+set open-link-confirm "false"
+
 # Keep link color and original image colors when recolor (CTRL+r) is enabled.
 set recolor-keephue "true"
 set recolor-reverse-video "true"
