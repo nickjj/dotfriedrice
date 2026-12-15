@@ -4,18 +4,18 @@ inode/directory=thunar.desktop;
 x-scheme-handler/http=firefox.desktop;
 x-scheme-handler/https=firefox.desktop;
 
-video/mp4=mpv.desktop;
-video/x-matroska=mpv.desktop;
-video/webm=mpv.desktop;
-video/quicktime=mpv.desktop;
-video/x-msvideo=mpv.desktop;
-video/x-flv=mpv.desktop;
-video/mpeg=mpv.desktop;
-video/ogg=mpv.desktop;
-video/x-ms-wmv=mpv.desktop;
 video/3gpp=mpv.desktop;
 video/divx=mpv.desktop;
+video/mp4=mpv.desktop;
+video/mpeg=mpv.desktop;
+video/ogg=mpv.desktop;
+video/quicktime=mpv.desktop;
 video/vnd.avi=mpv.desktop;
+video/webm=mpv.desktop;
+video/x-flv=mpv.desktop;
+video/x-matroska=mpv.desktop;
+video/x-ms-wmv=mpv.desktop;
+video/x-msvideo=mpv.desktop;
 
 audio/aac=mpv.desktop;
 audio/ac3=mpv.desktop;
