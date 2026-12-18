@@ -1149,7 +1149,7 @@ compare_dotfriedrice_config() {
   real_file="dotfriedrice-config"
 
   if [ "${example_file}" -nt "${real_file}" ]; then
-    DELTA_PAGER="cat" git diff --no-index dotfriedrice-config dotfriedrice-config.example
+    DELTA_PAGER="cat" git diff --no-index dotfriedrice-config dotfriedrice-config.example || true
 
     cat <<EOF
 
