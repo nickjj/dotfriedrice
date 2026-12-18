@@ -1849,7 +1849,7 @@ configure_groups() {
 
     for group in docker libvirt; do
       if [[ " ${packages[*]} " == *" ${group} "* ]] &&
-        ! id --name --groups "${USER}" | grep --quiet --word-regexp "${group}"; then
+        ! grep --quiet --word-regexp "${group}" < <(id --name --groups "${USER}"); then
         sudo usermod -aG "${group}" "${USER}"
         echo "'${group}' has been associated with '${USER}' user"
       else
@@ -2549,7 +2549,7 @@ parse_args() {
 
     remote="${target%%/*}"
 
-    git remote | grep --quiet --line-regexp "${remote}" && git fetch --quiet "${remote}"
+    grep --quiet --line-regexp "${remote}" < <(git remote) && git fetch --quiet "${remote}"
     gd "${target}" ${side_by_side:+"${side_by_side}"}
 
     _info "CONDENSED GIT DIFF" ""
@@ -2571,7 +2571,7 @@ parse_args() {
     remote="${target#*..}"
     remote="${remote%%/*}"
 
-    git remote | grep --quiet --line-regexp "${remote}" && git fetch --quiet "${remote}"
+    grep --quiet --line-regexp "${remote}" < <(git remote) && git fetch --quiet "${remote}"
     gl "${target}" ${side_by_side:+"${side_by_side}"}
 
     exit
@@ -2589,7 +2589,7 @@ parse_args() {
 
     remote="${target%%/*}"
 
-    git remote | grep --quiet --line-regexp "${remote}" && git fetch --quiet "${remote}"
+    grep --quiet --line-regexp "${remote}" < <(git remote) && git fetch --quiet "${remote}"
     gl "${target}" ${side_by_side:+"${side_by_side}"}
 
     exit

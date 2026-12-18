@@ -457,7 +457,7 @@ EOF
   _local_clone && return
 
   git clone --branch "${DOTFRIEDRICE_BRANCH}" "${DOTFRIEDRICE_CLONE_URL}" "${DOTFRIEDRICE_PATH}"
-  git -C "${DOTFRIEDRICE_PATH}" remote | grep --quiet --word-regexp upstream ||
+  grep --quiet --word-regexp upstream < <(git -C "${DOTFRIEDRICE_PATH}" remote) ||
     git -C "${DOTFRIEDRICE_PATH}" remote add upstream "${DOTFRIEDRICE_UPSTREAM_URL}.git"
 
   cp -n "${DOTFRIEDRICE_PATH}/dotfriedrice-config.example" "${DOTFRIEDRICE_PATH}/dotfriedrice-config"
