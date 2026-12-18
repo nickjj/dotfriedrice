@@ -77,6 +77,12 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     PACKAGES_PACMAN_SKIP=()
   fi
 
+  if [[ "${PACKAGES_PACMAN_PIN+x}" ]]; then
+    [ -z "${PACKAGES_PACMAN_PIN}" ] && PACKAGES_PACMAN_PIN=()
+  else
+    PACKAGES_PACMAN_PIN=()
+  fi
+
   if [[ "${PACKAGES_PACMAN_GUI+x}" ]]; then
     [ -z "${PACKAGES_PACMAN_GUI}" ] && PACKAGES_PACMAN_GUI=()
   else
@@ -1374,15 +1380,6 @@ install_configs() {
   fi
 
   if [ "${OS_DISTRO_LIKE}" == "arch" ]; then
-    # It's a bit more complicated to extract this into a variable since it has
-    # a condition with a fallback. For now let's keep it hard coded until a
-    # better pattern arrises to handle this in a dynamic way.
-    if [ -f "etc/pacman.d/02-ignore.conf" ]; then
-      config_install_arch+=("sudo ln -fns \"${DOTFRIEDRICE_PATH}/etc/pacman.d/02-ignore.conf\" \"/etc/pacman.d/02-ignore.conf\"")
-    else
-      sudo rm -f "/etc/pacman.d/02-ignore.conf"
-    fi
-
     local pacman_contrib_config="/etc/conf.d/pacman-contrib"
 
     # The default pacman-contrib config will get overwritten on the first run
@@ -1457,6 +1454,25 @@ EOF
   fi
 
   _activate_configs
+}
+
+configure_package_pins() {
+  _info "PIN PACKAGES TO SPECIFIC VERSIONS"
+
+  if [ "${OS_TYPE}" != "linux" ] || [ "${OS_DISTRO_LIKE}" != "arch" ]; then
+    _skipping "Only runs on Arch Linux"
+    return
+  fi
+
+  local pacman_ignore_file="/etc/pacman.d/02-ignore.conf"
+  local pacman_ignore_line="IgnorePkg = ${PACKAGES_PACMAN_PIN[*]}"
+
+  # The file might not exist initially, so redirect grep's errors to /dev/null.
+  if grep --quiet --word-regexp "${pacman_ignore_line}" "${pacman_ignore_file}" 2>/dev/null; then
+    _skipping "Already contains all values in PACKAGES_PACMAN_PIN"
+  else
+    printf "[options]\n%s\n" "${pacman_ignore_line}" | sudo tee "${pacman_ignore_file}"
+  fi
 }
 
 install_packages() {
@@ -2741,6 +2757,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   create_initial_dirs
   ask_for_name
   ask_for_email
+  configure_package_pins
   install_packages
   install_programming_languages
   install_configs
