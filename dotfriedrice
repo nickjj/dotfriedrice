@@ -1457,7 +1457,7 @@ EOF
 }
 
 configure_package_pins() {
-  _info "PIN PACKAGES TO SPECIFIC VERSIONS"
+  _info "PIN / HOLD PACKAGES TO THEIR CURRENTLY INSTALLED VERSION"
 
   if [ "${OS_TYPE}" != "linux" ] || [ "${OS_DISTRO_LIKE}" != "arch" ]; then
     _skipping "Only runs on Arch Linux"
