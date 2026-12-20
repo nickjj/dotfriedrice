@@ -86,7 +86,7 @@ export PACKAGES_AUTO_CONFIRM="0"
 # It's useful if you want to skip a handful of packages without needing to
 # duplicate and maintain the default package list.
 #
-# You can use "pin" to pin / ignore updating a package. right now this behavior
+# You can use "pin" to pin / ignore updating a package. Right now this behavior
 # only applies to Arch Linux when using pacman or an AUR helper like yay.
 #
 # Here's a documented list of what's installed by default:
