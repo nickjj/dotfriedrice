@@ -1471,7 +1471,7 @@ configure_package_pins() {
   local pacman_ignore_line="IgnorePkg = ${PACKAGES_PACMAN_PIN[*]}"
 
   # The file might not exist initially, so redirect grep's errors to /dev/null.
-  if grep --quiet --fixed-strings "${pacman_ignore_line}" "${pacman_ignore_file}" 2>/dev/null; then
+  if grep --quiet --fixed-strings --line-regexp "${pacman_ignore_line}" "${pacman_ignore_file}" 2>/dev/null; then
     _skipping "Already contains all values in PACKAGES_PACMAN_PIN"
   else
     printf "[options]\n%s\n" "${pacman_ignore_line}" | sudo tee "${pacman_ignore_file}"
