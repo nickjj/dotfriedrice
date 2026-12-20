@@ -538,9 +538,12 @@ _install_packages_debian() {
   _package_install apt "${PACKAGES_APT[@]}" "${PACKAGES_APT_EXTRAS[@]}"
 
   # Install Mise.
+  local cpu_arch
+  cpu_arch="$(dpkg --print-architecture)"
+
   sudo install -dm 755 /etc/apt/keyrings
   _curl https://mise.jdx.dev/gpg-key.pub | gpg --dearmor | sudo tee /etc/apt/keyrings/mise-archive-keyring.gpg 1>/dev/null
-  echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=amd64] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
+  echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=${cpu_arch}] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
   sudo apt-get update && sudo apt-get install --yes --no-install-recommends mise
 
   # Install Mise packages.
