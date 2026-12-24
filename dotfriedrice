@@ -245,7 +245,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     MISE_DARWIN_SKIP=()
   fi
 
-  if [[ ! ${MISE_LANGUAGES[*]+x} ]]; then
+  if [[ ! "${MISE_LANGUAGES[*]+x}" ]]; then
     unset MISE_LANGUAGES
     declare -n MISE_LANGUAGES=DEFAULT_MISE_LANGUAGES
   fi
@@ -350,7 +350,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     CONFIG_INSTALL_WSL_SKIP=()
   fi
 
-  if [[ ! ${SUDOERS_ENTRIES[*]+x} ]]; then
+  if [[ ! "${SUDOERS_ENTRIES[*]+x}" ]]; then
     unset SUDOERS_ENTRIES
     declare -n SUDOERS_ENTRIES=DEFAULT_SUDOERS_ENTRIES
   fi
@@ -365,7 +365,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     SUDOERS_ENTRIES_SKIP=()
   fi
 
-  if [[ ! ${UDEV_RULES[*]+x} ]]; then
+  if [[ ! "${UDEV_RULES[*]+x}" ]]; then
     unset UDEV_RULES
     declare -n UDEV_RULES=DEFAULT_UDEV_RULES
   fi
