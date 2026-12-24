@@ -1142,8 +1142,11 @@ update_dotfriedrice() {
     git checkout --quiet "${local_branch}"
     git merge "origin/${DOTFRIEDRICE_BRANCH}"
 
-    # Insurance to always make sure an dotfriedrice-config exists.
-    cp -n "${DOTFRIEDRICE_PATH}/dotfriedrice-config.example" "${DOTFRIEDRICE_PATH}/dotfriedrice-config"
+    # Insurance to always make sure a dotfriedrice-config exists. Avoiding -n
+    # because this fails on macOS's version of BSD cp.
+    if [ ! -f "${DOTFRIEDRICE_PATH}/dotfriedrice-config" ]; then
+      cp "${DOTFRIEDRICE_PATH}/dotfriedrice-config.example" "${DOTFRIEDRICE_PATH}/dotfriedrice-config"
+    fi
 
     # Re-run this script because if an update happened, it's possible new
     # configuration was introduced which means reading in their env vars.
