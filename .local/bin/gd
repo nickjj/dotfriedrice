@@ -26,7 +26,7 @@ done
 
 printf -v GIT_ARGS_STR "%q " "${GIT_ARGS[@]}"
 
-git diff "${GIT_ARGS[@]}" --name-only |
+git -c core.quotePath=false diff "${GIT_ARGS[@]}" --name-only |
   fzf \
-    --preview "git diff ${GIT_ARGS_STR:-} -- ':(top)'{} | delta --width=\${FZF_PREVIEW_COLUMNS}" \
+    --preview "git -c core.quotePath=false diff ${GIT_ARGS_STR:-} -- ':(top)'{} | delta --width=\${FZF_PREVIEW_COLUMNS}" \
     --preview-window="right,75%" || true
