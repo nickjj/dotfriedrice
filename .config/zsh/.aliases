@@ -4,6 +4,10 @@ alias ll="ls -alF"
 alias la="ls -A"
 alias l="ls -CF"
 
+alias grep="grep --color=auto"
+alias fgrep="fgrep --color=auto"
+alias egrep="egrep --color=auto"
+
 alias eza="EZA_ICON_SPACING=2 eza --long --all --octal-permissions --group --group-directories-first --time-style long-iso --header --icons auto"
 
 alias diff="diff --color -u"

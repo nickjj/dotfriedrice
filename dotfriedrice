@@ -2170,9 +2170,6 @@ configure_shell() {
       cat <<EOF >>"${aliases_path}"
 
 alias ls="ls -G"
-alias grep="grep -G"
-alias fgrep="fgrep -G"
-alias egrep="egrep -G"
 EOF
     fi
   else
@@ -2180,9 +2177,6 @@ EOF
       cat <<EOF >>"${aliases_path}"
 
 alias ls="ls --color=auto"
-alias grep="grep --color=auto"
-alias fgrep="fgrep --color=auto"
-alias egrep="egrep --color=auto"
 EOF
     fi
 
