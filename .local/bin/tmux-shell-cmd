@@ -44,7 +44,7 @@ if [[ -n "${KILL}" && -z "${AUTO_KILL}" ]]; then
   fi
 fi
 
-tmux list-panes -a -F "#{session_name}:#{window_index}.#{pane_index} #{pane_pid}" | while read -r pane pid; do
+tmux list-panes -a -F "#{pane_id} #{pane_pid}" | while read -r pane pid; do
   # The running process will always be your shell (zsh, bash, etc.), in this
   # case if we have something like nvim or htop running there will be a child
   # process of that pid.
