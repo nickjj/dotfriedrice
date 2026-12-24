@@ -43,7 +43,7 @@ export DOTFRIEDRICE_BRANCH="${DOTFRIEDRICE_BRANCH:-master}"
 export DOTFRIEDRICE_CLONE_URL="${DOTFRIEDRICE_CLONE_URL:-https://github.com/nickjj/dotfriedrice}"
 export DOTFRIEDRICE_UPSTREAM_URL="${DOTFRIEDRICE_UPSTREAM_URL:-"${DOTFRIEDRICE_CLONE_URL}"}"
 
-for arg in "${@}"; do
+for arg in "${@:-}"; do
   case "${arg}" in
   --local)
     LOCAL=1
