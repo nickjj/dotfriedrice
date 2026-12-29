@@ -1402,10 +1402,13 @@ install_configs() {
 
   # Nested helper function.
   _activate_configs() {
-    # Avoid using ln -T flag since it doesn't exist on macOS. We're being
-    # extra careful here to only delete symlinks if they exist. Technically
-    # rm -f would work but that could delete real files potentially.
-    [ -L "${XDG_CONFIG_HOME}/nvim" ] && rm "${XDG_CONFIG_HOME}/nvim"
+    # When the Neovim link is configured, it avoids -T since that doesn't
+    # exist on macOS, so we always delete and re-link it. This prevents a
+    # nested symlink if the directory already exists.
+    #
+    # It's safe to nuke at this point because users already received a big
+    # warning about their files being deleted when they opt-in to overwrite.
+    rm -rf "${XDG_CONFIG_HOME}/nvim"
 
     _config_install "${config_install[@]}"
 
