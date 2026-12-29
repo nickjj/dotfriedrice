@@ -119,8 +119,11 @@ _package_install() {
   debian)
     _run_as_root apt-get update && _run_as_root apt-get install --yes --no-install-recommends "${packages[*]}"
     ;;
-  *)
+  darwin)
     brew install "${packages[@]}"
+    ;;
+  *)
+    _error "'${OS_DISTRO_LIKE}' isn't supported for installing packages, aborting!"
     ;;
   esac
 }
@@ -168,7 +171,7 @@ detect_env() {
 
     if [ -r /etc/os-release ]; then
       # shellcheck disable=SC1091
-      read -r OS_DISTRO OS_DISTRO_LIKE OS_VERSION <<<"$(. /etc/os-release && echo "${ID}" "${ID_LIKE:-"${ID}"}" "${BUILD_ID:-"${VERSION_ID:-"${VERSION_CODENAME:-}"}"}")"
+      IFS=$'\t' read -r OS_DISTRO OS_DISTRO_LIKE OS_VERSION <<<"$(. /etc/os-release && printf '%s\t%s\t%s\n' "${ID}" "${ID_LIKE:-"${ID}"}" "${BUILD_ID:-"${VERSION_ID:-"${VERSION_CODENAME:-}"}"}")"
     else
       _error "'/etc/os-release' file is missing which is not supported, aborting!"
     fi
@@ -178,8 +181,9 @@ detect_env() {
     # Technically ID_LIKE can have a space separated list of distros but
     # we really only care that we have a Debian based system where apt is
     # available to use.
-    if [[ "${OS_DISTRO_LIKE}" =~ (ubuntu|debian) ]]; then
+    if [[ "${OS_DISTRO_LIKE}" =~ (ubuntu|debian|raspbian) ]]; then
       OS_DISTRO="debian"
+      OS_DISTRO_LIKE="debian"
     fi
 
     # Only fully support these Linux distros.
