@@ -168,7 +168,8 @@ binds {
     Mod+P       hotkey-overlay-title="Pick window" { spawn "ghostty" "--class=dfr.floating.ghostty" "-e" "sh" "-c" "printf 'Pick a window...\n\n'; niri msg pick-window; niri msg action focus-window-previous; printf '\nDone! Press CTRL+c to quit\n'; read"; }
     Mod+Shift+P hotkey-overlay-title="Pick color" { spawn-sh "killall hyprpicker || hyprpicker --autocopy --lowercase-hex"; }
 
-    Mod+E hotkey-overlay-title="Cast focused window" { spawn-sh "niri msg action set-dynamic-cast-window --id $(niri msg --json focused-window | jq .id)"; }
+    Mod+E       hotkey-overlay-title="Cast focused window" { set-dynamic-cast-window; }
+    Mod+Shift+E hotkey-overlay-title="Cast focused monitor" { set-dynamic-cast-monitor; }
 
     Mod+M      repeat=false hotkey-overlay-title="Mirror focused output" { spawn "output-mirror"; }
     Mod+Ctrl+M repeat=false hotkey-overlay-title="Kill mirrored output" { spawn-sh "killall wl-mirror || true"; }
@@ -204,7 +205,7 @@ binds {
     XF86Calculator repeat=false hotkey-overlay-title="Launcher (calculator)" { spawn "walker" "--provider" "calc"; }
 
     // Launcher.
-    Mod+Space               hotkey-overlay-title="Launcher" { spawn "walker"; }
+    Mod                     hotkey-overlay-title="Launcher" { release { spawn "walker"; }; }
     Mod+W      repeat=false hotkey-overlay-title="Launcher (windows)" { spawn "walker" "--provider" "windows"; }
     Mod+V      repeat=false hotkey-overlay-title="Launcher (clipboard)" { spawn "walker" "--provider" "clipboard"; }
 
@@ -320,18 +321,22 @@ binds {
     Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
     Mod+Ctrl+Shift+WheelScrollUp   cooldown-ms=150 hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
 
-    Mod+D               hotkey-overlay-title="Focus next workspace" { focus-workspace-down; }
-    Mod+U               hotkey-overlay-title="Focus previous workspace" { focus-workspace-up; }
-    Mod+Page_Down       hotkey-overlay-title="Focus next workspace" { focus-workspace-down; }
-    Mod+Page_Up         hotkey-overlay-title="Focus previous workspace" { focus-workspace-up; }
-    Mod+Ctrl+D          hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
-    Mod+Ctrl+U          hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
-    Mod+Ctrl+Page_Down  hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
-    Mod+Ctrl+Page_Up    hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
-    Mod+Shift+D         hotkey-overlay-title="Move workspace down" { move-workspace-down; }
-    Mod+Shift+U         hotkey-overlay-title="Move workspace up" { move-workspace-up; }
-    Mod+Shift+Page_Down hotkey-overlay-title="Move workspace down" { move-workspace-down; }
-    Mod+Shift+Page_Up   hotkey-overlay-title="Move workspace up" { move-workspace-up; }
+    Mod+D                    hotkey-overlay-title="Focus next workspace" { focus-workspace-down; }
+    Mod+U                    hotkey-overlay-title="Focus previous workspace" { focus-workspace-up; }
+    Mod+Page_Down            hotkey-overlay-title="Focus next workspace" { focus-workspace-down; }
+    Mod+Page_Up              hotkey-overlay-title="Focus previous workspace" { focus-workspace-up; }
+    Mod+Ctrl+D               hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
+    Mod+Ctrl+U               hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
+    Mod+Ctrl+Page_Down       hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up         hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
+    Mod+Ctrl+Shift+D         hotkey-overlay-title="Move column to new workspace below" { move-column-to-new-workspace-below; }
+    Mod+Ctrl+Shift+U         hotkey-overlay-title="Move column to new workspace above" { move-column-to-new-workspace-above; }
+    Mod+Ctrl+Shift+Page_Down hotkey-overlay-title="Move column to new workspace below" { move-column-to-new-workspace-below; }
+    Mod+Ctrl+Shift+Page_Up   hotkey-overlay-title="Move column to new workspace above" { move-column-to-new-workspace-above; }
+    Mod+Shift+D              hotkey-overlay-title="Move workspace down" { move-workspace-down; }
+    Mod+Shift+U              hotkey-overlay-title="Move workspace up" { move-workspace-up; }
+    Mod+Shift+Page_Down      hotkey-overlay-title="Move workspace down" { move-workspace-down; }
+    Mod+Shift+Page_Up        hotkey-overlay-title="Move workspace up" { move-workspace-up; }
 
     Mod+1 hotkey-overlay-title="Focus workspace (1-9)" { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
