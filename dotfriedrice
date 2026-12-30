@@ -704,7 +704,30 @@ _config_install() {
       [[ "${item}" == *"stub-resolv.conf"* ]] && continue
     fi
 
-    eval "${item//${str_find}/${str_replace}}"
+    local expanded_item="${item//${str_find}/${str_replace}}"
+
+    # Avoid -T symlinks since that doesn't exist on macOS. If we are linking a
+    # directory and the destination is already a real directory, delete it
+    # first to prevent a nested symlink.
+    if [[ "${expanded_item}" == *"ln "* && "${expanded_item}" != *"*"* ]]; then
+      eval "set -- ${expanded_item}"
+      local destination="${*: -1}"
+      local rm_prefix=""
+
+      [[ "${expanded_item}" == "sudo "* ]] && rm_prefix="sudo"
+
+      for arg in "${@}"; do
+        if [[ "${arg}" != "${destination}" &&
+          -d "${arg}" &&
+          -d "${destination}" &&
+          ! -L "${destination}" ]]; then
+          ${rm_prefix} rm -rf "${destination}"
+          break
+        fi
+      done
+    fi
+
+    eval "${expanded_item}"
   done
 }
 
@@ -1402,14 +1425,6 @@ install_configs() {
 
   # Nested helper function.
   _activate_configs() {
-    # When the Neovim link is configured, it avoids -T since that doesn't
-    # exist on macOS, so we always delete and re-link it. This prevents a
-    # nested symlink if the directory already exists.
-    #
-    # It's safe to nuke at this point because users already received a big
-    # warning about their files being deleted when they opt-in to overwrite.
-    rm -rf "${XDG_CONFIG_HOME}/nvim"
-
     _config_install "${config_install[@]}"
 
     [ "${GUI_ENABLED}" == "1" ] && _config_install "${config_install_gui_linux[@]}"
