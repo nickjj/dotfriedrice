@@ -718,6 +718,7 @@ _config_install() {
 
       for arg in "${@}"; do
         if [[ "${arg}" != "${destination}" &&
+          "${arg}" == *"${DOTFRIEDRICE_PATH}"* &&
           -d "${arg}" &&
           -d "${destination}" &&
           ! -L "${destination}" ]]; then
